@@ -1,0 +1,64 @@
+[
+  {
+    "id": "iphone_charge",
+    "symbol": "iphone",
+    "kwhPerUnit": 0.017,
+    "titleEn": "iPhone 16 Pro charges",
+    "titleZh": "台 iPhone 充满电",
+    "unitEn": "charges",
+    "unitZh": "次",
+    "minKwh": 0.005,
+    "maxKwh": 25
+  },
+  {
+    "id": "espresso",
+    "symbol": "cup.and.saucer.fill",
+    "kwhPerUnit": 0.025,
+    "titleEn": "Cups of espresso brewed",
+    "titleZh": "杯意式浓缩咖啡",
+    "unitEn": "cups",
+    "unitZh": "杯",
+    "minKwh": 0.01,
+    "maxKwh": 40
+  },
+  {
+    "id": "macbook_charge",
+    "symbol": "laptopcomputer",
+    "kwhPerUnit": 0.07,
+    "titleEn": "MacBook Pro full charges",
+    "titleZh": "次 MacBook Pro 满充",
+    "unitEn": "charges",
+    "unitZh": "次",
+    "minKwh": 0.05
+  },
+  {
+    "id": "kettle_boil",
+    "symbol": "flame.fill",
+    "kwhPerUnit": 0.11,
+    "titleEn": "1L kettles boiled",
+    "titleZh": "壶 1L 烧开的热水",
+    "unitEn": "kettles",
+    "unitZh": "壶",
+    "minKwh": 0.1
+  },
+  {
+    "id": "ev_km",
+    "symbol": "car.fill",
+    "kwhPerUnit": 0.145,
+    "titleEn": "EV highway range",
+    "titleZh": "电动车续航里程",
+    "unitEn": "km",
+    "unitZh": "公里",
+    "minKwh": 0.5
+  },
+  {
+    "id": "laundry",
+    "symbol": "washer.fill",
+    "kwhPerUnit": 0.85,
+    "titleEn": "Loads of laundry",
+    "titleZh": "桶滚筒洗衣机清洗",
+    "unitEn": "loads",
+    "unitZh": "次",
+    "minKwh": 2.0
+  }
+]
