@@ -1,0 +1,58 @@
+name: Validate equivalents.json
+
+on:
+  pull_request:
+    paths:
+      - "equivalents.json"
+  push:
+    branches:
+      - main
+    paths:
+      - "equivalents.json"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate schema and bounds
+        run: |
+          python3 - <<'PY'
+          import json, math, os, sys
+
+          path = "equivalents.json"
+          size = os.path.getsize(path)
+          assert size <= 65536, f"equivalents.json too large: {size} bytes (max 65536)"
+
+          with open(path, "r", encoding="utf-8") as f:
+              items = json.load(f)
+
+          assert isinstance(items, list) and len(items) > 0, "Root must be a non-empty JSON array"
+          assert len(items) <= 32, f"Too many items: {len(items)} (app cap is 32)"
+
+          seen = set()
+          for idx, item in enumerate(items):
+              for key in ("id", "symbol", "kwhPerUnit", "titleEn", "titleZh", "unitEn", "unitZh"):
+                  assert key in item, f"Item #{idx} missing required key '{key}'"
+              item_id = item["id"]
+              assert isinstance(item_id, str) and 1 <= len(item_id) <= 64, f"Invalid id: {item_id}"
+              assert item_id not in seen, f"Duplicate id: {item_id}"
+              seen.add(item_id)
+
+              symbol = item["symbol"]
+              assert isinstance(symbol, str) and 1 <= len(symbol) <= 64, f"Invalid symbol for {item_id}"
+
+              kwh = item["kwhPerUnit"]
+              assert isinstance(kwh, (int, float)) and math.isfinite(kwh) and 0.0001 < kwh < 10000, f"Invalid kwhPerUnit for {item_id}: {kwh}"
+
+              for text_key in ("titleEn", "titleZh", "unitEn", "unitZh"):
+                  val = item[text_key]
+                  assert isinstance(val, str) and 1 <= len(val) <= 80, f"Invalid {text_key} for {item_id}"
+
+              if "minKwh" in item and item["minKwh"] is not None:
+                  assert isinstance(item["minKwh"], (int, float)) and item["minKwh"] >= 0
+              if "maxKwh" in item and item["maxKwh"] is not None:
+                  assert isinstance(item["maxKwh"], (int, float)) and item["maxKwh"] > 0
+
+          print(f"OK: {len(items)} valid energy equivalents ({size} bytes).")
+          PY
