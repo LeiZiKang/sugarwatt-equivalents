@@ -1,48 +1,55 @@
 # SugarWatt Energy Equivalents
 
-Community-editable, read-only JSON catalog powering the **Energy Equivalents** card in **SugarWatt** ([macOS](https://github.com/LeiZiKang/KangCharge), [iOS & watchOS](https://github.com/LeiZiKang/KangCharge-iOS), powered by [KangChargeCore](https://github.com/LeiZiKang/KangChargeCore)).
+Community-editable, read-only JSON catalog powering the **Energy Equivalents** card in [SugarWatt](https://github.com/LeiZiKang/SugarWatt) (macOS, iOS & watchOS).
 
-Instead of showing abstract kilowatt-hour (`kWh`) numbers alone, SugarWatt translates your daily or cumulative charging energy into intuitive real-world comparisons.
+Instead of showing abstract kilowatt-hour (`kWh`) numbers alone, SugarWatt translates your daily or cumulative charging energy into fun, relatable real-world comparisons — with a built-in **Shuffle** button to explore the catalog.
 
-## Current Catalog (`equivalents.json`)
+## Current Catalog ([`equivalents.json`](equivalents.json))
 
 | ID | SF Symbol | `kwhPerUnit` | English | 简体中文 | Display Range (`kWh`) |
 | --- | --- | ---: | --- | --- | --- |
-| `iphone_charge` | `iphone` | `0.017` | iPhone 16 Pro charges | 台 iPhone 充满电 | `0.005` – `25` |
-| `espresso` | `cup.and.saucer.fill` | `0.025` | Cups of espresso brewed | 杯意式浓缩咖啡 | `0.01` – `40` |
-| `macbook_charge` | `laptopcomputer` | `0.070` | MacBook Pro full charges | 次 MacBook Pro 满充 | `0.05`+ |
-| `kettle_boil` | `flame.fill` | `0.110` | 1L kettles boiled | 壶 1L 烧开的热水 | `0.10`+ |
-| `ev_km` | `car.fill` | `0.145` | EV highway range | 电动车续航里程 | `0.50`+ |
-| `laundry` | `washer.fill` | `0.850` | Loads of laundry | 桶滚筒洗衣机清洗 | `2.00`+ |
+| `airpods_charge` | `airpodspro` | `0.0015` | AirPods Pro full charges | 次 AirPods Pro 满充 | `0.001` – `2` |
+| `switch_hour` | `gamecontroller.fill` | `0.014` | Hours of Switch gaming | 小时 Switch 掌机畅玩 | `0.005` – `30` |
+| `iphone_charge` | `iphone` | `0.017` | iPhone 16 Pro charges | 台 iPhone 充满电 | `0.005` – `40` |
+| `espresso` | `cup.and.saucer.fill` | `0.025` | Cups of espresso brewed | 杯意式浓缩咖啡 | `0.01` – `50` |
+| `drone_flight` | `airplane` | `0.031` | DJI Mini drone flights | 次无人机满电起飞 | `0.015` – `60` |
+| `toast_slice` | `flame.fill` | `0.038` | Slices of golden toast | 片香脆吐司烤好 | `0.02` – `80` |
+| `macbook_charge` | `laptopcomputer` | `0.070` | MacBook Pro full charges | 次 MacBook Pro 满充 | `0.05` + |
+| `kettle_boil` | `mug.fill` | `0.110` | 1L kettles boiled | 壶 1L 烧开的热水 | `0.08` + |
+| `ev_km` | `car.fill` | `0.145` | EV highway range | 公里新能源车续航 | `0.10` + |
+| `ps5_hour` | `tv.fill` | `0.160` | Hours of PS5 4K gaming | 小时 PS5 4K 主机畅玩 | `0.10` + |
+| `movie_cinema` | `film.fill` | `0.240` | 4K OLED movie nights | 场 4K OLED 家庭影院 | `0.15` + |
+| `ai_gpu_hour` | `cpu.fill` | `0.350` | Hours of RTX 4090 AI inference | 小时旗舰显卡跑大模型 | `0.20` + |
+| `air_fryer` | `oven.fill` | `0.450` | Batches of air-fried fries | 锅空气炸锅脆薯条 | `0.25` + |
+| `ebike_charge` | `bicycle` | `0.500` | E-bike full charges | 次电助力单车满充 | `0.30` + |
+| `laundry` | `washer.fill` | `0.850` | Loads of laundry | 桶滚筒洗衣机清洗 | `0.50` + |
+| `ac_hour` | `snowflake` | `1.100` | Hours of summer AC | 小时夏日空调续命 | `0.80` + |
+| `highspeed_rail` | `tram.fill` | `2.200` | Passenger-km on high-speed rail | 人·公里高铁疾驰 | `1.50` + |
+| `hot_shower` | `shower.fill` | `3.500` | Hot electric showers | 次酣畅热水澡 | `2.00` + |
 
 ## Schema
 
-Each entry in [`equivalents.json`](equivalents.json) follows:
+Each entry in `equivalents.json` follows:
 
 ```json
 {
   "id": "unique_snake_case_id",
   "symbol": "valid.sf.symbol.name",
-  "kwhPerUnit": 0.05,
+  "kwhPerUnit": 0.014,
   "titleEn": "English comparison label",
-  "titleZh": "中文换算文案",
-  "unitEn": "unit",
-  "unitZh": "单位",
-  "minKwh": 0.01,
-  "maxKwh": 50
+  "titleZh": "简体中文换算描述",
+  "unitEn": "hrs",
+  "unitZh": "小时",
+  "minKwh": 0.005,
+  "maxKwh": 30
 }
 ```
 
-- `minKwh` / `maxKwh` are optional bounds so small comparisons (like iPhone charges) appear for daily totals while larger comparisons (like EV range or laundry loads) appear for weekly/monthly totals.
-- SugarWatt also ships with a bundled offline copy of this catalog, so the app works seamlessly with zero network access.
-
 ## Contributing (Open a PR!)
 
-Want to add a fun real-world energy comparison (e.g., Nintendo Switch charge, rice cooker cycle, gaming console hour)?
-
 1. Fork this repository and add your entry to [`equivalents.json`](equivalents.json).
-2. Ensure `symbol` is a valid Apple SF Symbol name (macOS 14 / iOS 17 / watchOS 10 compatible) and `kwhPerUnit` is grounded in realistic power consumption.
-3. Open a Pull Request — once merged, it is immediately available for updates!
+2. Make sure `symbol` is a valid SF Symbol name (macOS 14 / iOS 17 / watchOS 10 compatible) and `kwhPerUnit` is grounded in realistic power consumption.
+3. Open a Pull Request — once merged, it is immediately available to SugarWatt users!
 
 ## License
 

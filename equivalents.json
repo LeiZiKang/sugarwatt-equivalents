@@ -1,5 +1,27 @@
 [
   {
+    "id": "airpods_charge",
+    "symbol": "airpodspro",
+    "kwhPerUnit": 0.0015,
+    "titleEn": "AirPods Pro full charges",
+    "titleZh": "次 AirPods Pro 满充",
+    "unitEn": "charges",
+    "unitZh": "次",
+    "minKwh": 0.001,
+    "maxKwh": 2
+  },
+  {
+    "id": "switch_hour",
+    "symbol": "gamecontroller.fill",
+    "kwhPerUnit": 0.014,
+    "titleEn": "Hours of Switch gaming",
+    "titleZh": "小时 Switch 掌机畅玩",
+    "unitEn": "hrs",
+    "unitZh": "小时",
+    "minKwh": 0.005,
+    "maxKwh": 30
+  },
+  {
     "id": "iphone_charge",
     "symbol": "iphone",
     "kwhPerUnit": 0.017,
@@ -8,7 +30,7 @@
     "unitEn": "charges",
     "unitZh": "次",
     "minKwh": 0.005,
-    "maxKwh": 25
+    "maxKwh": 40
   },
   {
     "id": "espresso",
@@ -19,7 +41,29 @@
     "unitEn": "cups",
     "unitZh": "杯",
     "minKwh": 0.01,
-    "maxKwh": 40
+    "maxKwh": 50
+  },
+  {
+    "id": "drone_flight",
+    "symbol": "airplane",
+    "kwhPerUnit": 0.031,
+    "titleEn": "DJI Mini drone flights",
+    "titleZh": "次无人机满电起飞",
+    "unitEn": "flights",
+    "unitZh": "次",
+    "minKwh": 0.015,
+    "maxKwh": 60
+  },
+  {
+    "id": "toast_slice",
+    "symbol": "flame.fill",
+    "kwhPerUnit": 0.038,
+    "titleEn": "Slices of golden toast",
+    "titleZh": "片香脆吐司烤好",
+    "unitEn": "slices",
+    "unitZh": "片",
+    "minKwh": 0.02,
+    "maxKwh": 80
   },
   {
     "id": "macbook_charge",
@@ -33,23 +77,73 @@
   },
   {
     "id": "kettle_boil",
-    "symbol": "flame.fill",
+    "symbol": "mug.fill",
     "kwhPerUnit": 0.11,
     "titleEn": "1L kettles boiled",
     "titleZh": "壶 1L 烧开的热水",
     "unitEn": "kettles",
     "unitZh": "壶",
-    "minKwh": 0.1
+    "minKwh": 0.08
   },
   {
     "id": "ev_km",
     "symbol": "car.fill",
     "kwhPerUnit": 0.145,
     "titleEn": "EV highway range",
-    "titleZh": "电动车续航里程",
+    "titleZh": "公里新能源车续航",
     "unitEn": "km",
     "unitZh": "公里",
-    "minKwh": 0.5
+    "minKwh": 0.1
+  },
+  {
+    "id": "ps5_hour",
+    "symbol": "tv.fill",
+    "kwhPerUnit": 0.16,
+    "titleEn": "Hours of PS5 4K gaming",
+    "titleZh": "小时 PS5 4K 主机畅玩",
+    "unitEn": "hrs",
+    "unitZh": "小时",
+    "minKwh": 0.1
+  },
+  {
+    "id": "movie_cinema",
+    "symbol": "film.fill",
+    "kwhPerUnit": 0.24,
+    "titleEn": "4K OLED movie nights",
+    "titleZh": "场 4K OLED 家庭影院",
+    "unitEn": "movies",
+    "unitZh": "场",
+    "minKwh": 0.15
+  },
+  {
+    "id": "ai_gpu_hour",
+    "symbol": "cpu.fill",
+    "kwhPerUnit": 0.35,
+    "titleEn": "Hours of RTX 4090 AI inference",
+    "titleZh": "小时旗舰显卡跑大模型",
+    "unitEn": "hrs",
+    "unitZh": "小时",
+    "minKwh": 0.2
+  },
+  {
+    "id": "air_fryer",
+    "symbol": "oven.fill",
+    "kwhPerUnit": 0.45,
+    "titleEn": "Batches of air-fried fries",
+    "titleZh": "锅空气炸锅脆薯条",
+    "unitEn": "batches",
+    "unitZh": "锅",
+    "minKwh": 0.25
+  },
+  {
+    "id": "ebike_charge",
+    "symbol": "bicycle",
+    "kwhPerUnit": 0.5,
+    "titleEn": "E-bike full charges",
+    "titleZh": "次电助力单车满充",
+    "unitEn": "charges",
+    "unitZh": "次",
+    "minKwh": 0.3
   },
   {
     "id": "laundry",
@@ -58,6 +152,36 @@
     "titleEn": "Loads of laundry",
     "titleZh": "桶滚筒洗衣机清洗",
     "unitEn": "loads",
+    "unitZh": "桶",
+    "minKwh": 0.5
+  },
+  {
+    "id": "ac_hour",
+    "symbol": "snowflake",
+    "kwhPerUnit": 1.1,
+    "titleEn": "Hours of summer AC",
+    "titleZh": "小时夏日空调续命",
+    "unitEn": "hrs",
+    "unitZh": "小时",
+    "minKwh": 0.8
+  },
+  {
+    "id": "highspeed_rail",
+    "symbol": "tram.fill",
+    "kwhPerUnit": 2.2,
+    "titleEn": "Passenger-km on high-speed rail",
+    "titleZh": "人·公里高铁疾驰",
+    "unitEn": "km",
+    "unitZh": "公里",
+    "minKwh": 1.5
+  },
+  {
+    "id": "hot_shower",
+    "symbol": "shower.fill",
+    "kwhPerUnit": 3.5,
+    "titleEn": "Hot electric showers",
+    "titleZh": "次酣畅热水澡",
+    "unitEn": "showers",
     "unitZh": "次",
     "minKwh": 2.0
   }
