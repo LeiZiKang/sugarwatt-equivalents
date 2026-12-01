@@ -49,7 +49,9 @@ Each entry in `equivalents.json` follows:
 
 1. Fork this repository and add your entry to [`equivalents.json`](equivalents.json).
 2. Make sure `symbol` is a valid SF Symbol name (macOS 14 / iOS 17 / watchOS 10 compatible) and `kwhPerUnit` is grounded in realistic power consumption.
-3. Open a Pull Request — once merged, it is immediately available to SugarWatt users!
+3. Open a Pull Request. Once merged, it is available to SugarWatt users without an app update.
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) first: it covers licensing of your contribution and the content rules.
 
 ## License
 
