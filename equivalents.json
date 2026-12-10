@@ -11,6 +11,17 @@
     "maxKwh": 2
   },
   {
+    "id": "chatgpt_query",
+    "symbol": "brain.head.profile",
+    "kwhPerUnit": 0.003,
+    "titleEn": "ChatGPT-style AI queries",
+    "titleZh": "次大模型智能问答",
+    "unitEn": "queries",
+    "unitZh": "次",
+    "minKwh": 0.001,
+    "maxKwh": 0.006
+  },
+  {
     "id": "switch_hour",
     "symbol": "gamecontroller.fill",
     "kwhPerUnit": 0.014,
@@ -55,6 +66,17 @@
     "maxKwh": 60
   },
   {
+    "id": "vision_pro_charge",
+    "symbol": "visionpro",
+    "kwhPerUnit": 0.035,
+    "titleEn": "Apple Vision Pro full charges",
+    "titleZh": "次 Apple Vision Pro 满充",
+    "unitEn": "charges",
+    "unitZh": "次",
+    "minKwh": 0.02,
+    "maxKwh": 60
+  },
+  {
     "id": "toast_slice",
     "symbol": "flame.fill",
     "kwhPerUnit": 0.038,
@@ -64,6 +86,17 @@
     "unitZh": "片",
     "minKwh": 0.02,
     "maxKwh": 80
+  },
+  {
+    "id": "steam_deck_charge",
+    "symbol": "gamecontroller.fill",
+    "kwhPerUnit": 0.04,
+    "titleEn": "Steam Deck full charges",
+    "titleZh": "次 Steam Deck 掌机满充",
+    "unitEn": "charges",
+    "unitZh": "次",
+    "minKwh": 0.02,
+    "maxKwh": 0.06
   },
   {
     "id": "macbook_charge",
@@ -113,6 +146,16 @@
     "titleZh": "场 4K OLED 家庭影院",
     "unitEn": "movies",
     "unitZh": "场",
+    "minKwh": 0.15
+  },
+  {
+    "id": "moon_rover_km",
+    "symbol": "moon.stars.fill",
+    "kwhPerUnit": 0.25,
+    "titleEn": "km driven by Apollo Lunar Rover",
+    "titleZh": "公里阿波罗月球车巡航",
+    "unitEn": "km",
+    "unitZh": "公里",
     "minKwh": 0.15
   },
   {
@@ -166,6 +209,16 @@
     "minKwh": 0.8
   },
   {
+    "id": "starlink_day",
+    "symbol": "antenna.radiowaves.left.and.right",
+    "kwhPerUnit": 1.2,
+    "titleEn": "Days of Starlink satellite Wi-Fi",
+    "titleZh": "天星链卫星高速上网",
+    "unitEn": "days",
+    "unitZh": "天",
+    "minKwh": 0.6
+  },
+  {
     "id": "highspeed_rail",
     "symbol": "tram.fill",
     "kwhPerUnit": 2.2,
@@ -184,37 +237,6 @@
     "unitEn": "showers",
     "unitZh": "次",
     "minKwh": 2.0
-  },
-  {
-    "id": "vision_pro_charge",
-    "symbol": "visionpro",
-    "kwhPerUnit": 0.035,
-    "titleEn": "Apple Vision Pro full charges",
-    "titleZh": "次 Apple Vision Pro 满充",
-    "unitEn": "charges",
-    "unitZh": "次",
-    "minKwh": 0.02,
-    "maxKwh": 60
-  },
-  {
-    "id": "moon_rover_km",
-    "symbol": "moon.stars.fill",
-    "kwhPerUnit": 0.25,
-    "titleEn": "km driven by Apollo Lunar Rover",
-    "titleZh": "公里阿波罗月球车巡航",
-    "unitEn": "km",
-    "unitZh": "公里",
-    "minKwh": 0.15
-  },
-  {
-    "id": "starlink_day",
-    "symbol": "antenna.radiowaves.left.and.right",
-    "kwhPerUnit": 1.2,
-    "titleEn": "Days of Starlink satellite Wi-Fi",
-    "titleZh": "天星链卫星高速上网",
-    "unitEn": "days",
-    "unitZh": "天",
-    "minKwh": 0.6
   },
   {
     "id": "tesla_model3_full",
