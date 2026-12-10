@@ -1,0 +1,65 @@
+name: Bi-Monthly Curate Equivalents (DeepSeek)
+
+on:
+  schedule:
+    # 10:00 AM Asia/Shanghai (02:00 UTC) on the 1st of every 2nd month
+    - cron: "0 2 1 */2 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Curate fresh energy equivalents via DeepSeek
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: python3 scripts/curate_equivalents.py
+
+      - name: Validate updated equivalents.json
+        run: |
+          python3 - <<'PY'
+          import json, math, os
+          path = "equivalents.json"
+          assert os.path.getsize(path) <= 65536
+          items = json.load(open(path, encoding="utf-8"))
+          assert 1 <= len(items) <= 32
+          seen = set()
+          for item in items:
+              for k in ("id", "symbol", "kwhPerUnit", "titleEn", "titleZh", "unitEn", "unitZh"):
+                  assert k in item
+              assert item["id"] not in seen
+              seen.add(item["id"])
+              assert 0.0001 < item["kwhPerUnit"] < 10000
+          print(f"Validated {len(items)} items.")
+          PY
+
+      - name: Open Pull Request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="chore/curate-equivalents-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add equivalents.json README.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: curate bi-monthly energy equivalents"
+          git push -u origin "$BRANCH" --force-with-lease
+          if gh pr list --head "$BRANCH" --state open --json number --jq 'length' | grep -q '^0$'; then
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore: curate bi-monthly energy equivalents ($(date -u +%Y-%m))" \
+              --body-file pr-body.md
+          else
+            echo "Open PR already exists for $BRANCH; branch updated."
+          fi
