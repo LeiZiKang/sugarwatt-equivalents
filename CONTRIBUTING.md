@@ -7,7 +7,7 @@ Thanks for adding a fun energy comparison! Entries in `equivalents.json` appear 
 By opening a pull request you confirm that:
 
 - the entry is your own work, or you have the right to submit it; and
-- you license it under this repository's [MIT License](LICENSE), including redistribution inside the compiled SugarWatt apps on the App Store, the Mac App Store, and GitHub Releases.
+- you license it under this repository's [MITNC-1.1 License](LICENSE), including redistribution inside the compiled SugarWatt apps on the App Store, the Mac App Store, and GitHub Releases.
 
 ## Content rules
 
