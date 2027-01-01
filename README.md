@@ -17,6 +17,8 @@ Instead of showing abstract kilowatt-hour (`kWh`) numbers alone, SugarWatt trans
 | `vision_pro_charge` | `visionpro` | `0.035` | Apple Vision Pro full charges | 次 Apple Vision Pro 满充 | `0.02` – `60` |
 | `toast_slice` | `flame.fill` | `0.038` | Slices of golden toast | 片香脆吐司烤好 | `0.02` – `80` |
 | `steam_deck_charge` | `gamecontroller.fill` | `0.04` | Steam Deck full charges | 次 Steam Deck 掌机满充 | `0.02` – `0.06` |
+| `vr_workout_hour` | `visionpro` | `0.045` | Hours of VR fitness gaming | 小时 VR 健身游戏 | `0.03` – `0.06` |
+| `robot_vacuum_clean` | `robot.vacuum.and.mop` | `0.06` | Robot vacuum full cleans | 次扫地机器人全屋清扫 | `0.04` – `0.1` |
 | `macbook_charge` | `laptopcomputer` | `0.07` | MacBook Pro full charges | 次 MacBook Pro 满充 | `0.05` + |
 | `kettle_boil` | `mug.fill` | `0.11` | 1L kettles boiled | 壶 1L 烧开的热水 | `0.08` + |
 | `ev_km` | `car.fill` | `0.145` | EV highway range | 公里新能源车续航 | `0.1` + |

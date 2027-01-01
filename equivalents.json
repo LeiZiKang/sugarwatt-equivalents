@@ -99,6 +99,28 @@
     "maxKwh": 0.06
   },
   {
+    "id": "vr_workout_hour",
+    "symbol": "visionpro",
+    "kwhPerUnit": 0.045,
+    "titleEn": "Hours of VR fitness gaming",
+    "titleZh": "小时 VR 健身游戏",
+    "unitEn": "hrs",
+    "unitZh": "小时",
+    "minKwh": 0.03,
+    "maxKwh": 0.06
+  },
+  {
+    "id": "robot_vacuum_clean",
+    "symbol": "robot.vacuum.and.mop",
+    "kwhPerUnit": 0.06,
+    "titleEn": "Robot vacuum full cleans",
+    "titleZh": "次扫地机器人全屋清扫",
+    "unitEn": "cleans",
+    "unitZh": "次",
+    "minKwh": 0.04,
+    "maxKwh": 0.1
+  },
+  {
     "id": "macbook_charge",
     "symbol": "laptopcomputer",
     "kwhPerUnit": 0.07,
